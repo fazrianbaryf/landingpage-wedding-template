@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Andi & Siti</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Meta SEO -->
+    <meta name="description" content="Undangan Pernikahan Rustic Nature Andi & Siti">
+</head>
+
+<body>
+
+    <!-- Hero Section (Opening) -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <p class="wedding-title">The Wedding Of</p>
+            <h1 class="couple-names">Andi & Siti</h1>
+            <p style="margin-top: 10px;">Minggu, 20 Februari 2026</p>
+
+            <div class="countdown-timer" id="hero-countdown">
+                <div class="time-box">
+                    <span class="time-val" id="days">00</span>
+                    <span class="time-label">Hari</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-val" id="hours">00</span>
+                    <span class="time-label">Jam</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-val" id="minutes">00</span>
+                    <span class="time-label">Mnt</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-val" id="seconds">00</span>
+                    <span class="time-label">Dtk</span>
+                </div>
+            </div>
+
+            <p style="margin-bottom: 20px; font-style: italic;">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <button id="open-invitation" class="btn">Buka Undangan</button>
+        </div>
+    </section>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop autoplay>
+        <source src="assets/audio/wedding-song.mp3" type="audio/mp3">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    <div id="music-control" class="music-control">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B4513"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="10 8 16 12 10 16 10 8"></polygon>
+        </svg>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="main-content">
+
+        <!-- Couple Section -->
+        <section class="couple-section container">
+            <div class="text-center reveal">
+                <img src="assets/ornaments/leaf-divider.svg" alt="divider" class="ornament-divider">
+                <h2 class="section-title">Mempelai</h2>
+                <p>Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan.</p>
+            </div>
+
+            <div class="couple-grid">
+                <div class="couple-item text-center reveal">
+                    <div class="couple-img-wrapper">
+                        <img src="assets/images/couple-1.png" alt="Mempelai Pria">
+                    </div>
+                    <div class="couple-info" style="margin-top: 20px;">
+                        <h3>Andi Pratama</h3>
+                        <p>Putra dari Bpk. Budi & Ibu Rina</p>
+                    </div>
+                </div>
+                <div class="couple-item text-center reveal">
+                    <div class="couple-img-wrapper">
+                        <img src="assets/images/couple-2.png" alt="Mempelai Wanita">
+                    </div>
+                    <div class="couple-info" style="margin-top: 20px;">
+                        <h3>Siti Aminah</h3>
+                        <p>Putri dari Bpk. Santoso & Ibu Dewi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Section -->
+        <section class="event-section">
+            <div class="container text-center reveal">
+                <img src="assets/ornaments/dried-flower.svg" style="width: 50px; margin: 0 auto 20px;" alt="divider">
+                <h2 class="section-title">Acara Pernikahan</h2>
+                <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami pada:</p>
+
+                <div class="event-cards">
+                    <!-- Akad -->
+                    <div class="event-card">
+                        <div class="icon">💍</div>
+                        <h3>Akad Nikah</h3>
+                        <div class="event-time">
+                            <p><strong>Minggu, 20 Februari 2026</strong></p>
+                            <p>Pukul 08.00 WIB - Selesai</p>
+                        </div>
+                        <div class="event-place">
+                            <p>Masjid Agung Al-Hikmah</p>
+                            <p>Jl. Merdeka No. 123, Jakarta</p>
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" class="btn btn-outline map-btn">Google
+                            Maps</a>
+                    </div>
+
+                    <!-- Resepsi -->
+                    <div class="event-card">
+                        <div class="icon">🥂</div>
+                        <h3>Resepsi</h3>
+                        <div class="event-time">
+                            <p><strong>Minggu, 20 Februari 2026</strong></p>
+                            <p>Pukul 11.00 WIB - 13.00 WIB</p>
+                        </div>
+                        <div class="event-place">
+                            <p>Rustic Garden Venue</p>
+                            <p>Jl. Alam Segar No. 45, Jakarta</p>
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" class="btn btn-outline map-btn">Google
+                            Maps</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section container">
+            <div class="text-center reveal">
+                <img src="assets/ornaments/leaf-divider.svg" alt="divider" class="ornament-divider">
+                <h2 class="section-title">Galeri Foto</h2>
+            </div>
+            <div class="gallery-grid">
+                <!-- Using dummy images -->
+                <div class="gallery-item"><img src="assets/images/gallery-1.png" alt="Gallery 1"></div>
+                <div class="gallery-item"><img src="assets/images/gallery-2.png" alt="Gallery 2"></div>
+                <div class="gallery-item"><img src="assets/images/gallery-3.png" alt="Gallery 3"></div>
+                <div class="gallery-item"><img src="assets/images/couple-1.png" alt="Gallery 4"></div>
+                <div class="gallery-item"><img src="assets/images/couple-2.png" alt="Gallery 5"></div>
+            </div>
+        </section>
+
+        <!-- Gift Section -->
+        <section class="gift-section">
+            <div class="container text-center reveal">
+                <h2 class="section-title">Wedding Gift</h2>
+                <p>Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi adalah ungkapan
+                    tanda kasih Anda, Anda dapat memberi kado secara cashless.</p>
+
+                <div class="gift-card">
+                    <h3>BCA</h3>
+                    <p class="account-number" id="rekening-1">1234567890</p>
+                    <p>a.n Andi Pratama</p>
+                    <button class="btn btn-outline"
+                        style="margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;"
+                        onclick="copyToClipboard('1234567890', 'feedback-1')">
+                        <img src="assets/icons/copy.svg" width="16" height="16" alt="copy"> Salin Nomor Rekening
+                    </button>
+                    <span id="feedback-1" class="copy-feedback">Berhasil disalin!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishes Section -->
+        <section class="wishes-section">
+            <div class="container reveal">
+                <div class="text-center">
+                    <img src="assets/ornaments/dried-flower.svg" style="width: 40px; margin: 0 auto 10px;"
+                        alt="divider">
+                    <h2 class="section-title">Ucapan & Doa</h2>
+                </div>
+
+                <div class="wishes-form">
+                    <form id="wish-form">
+                        <div class="form-group">
+                            <input type="text" id="guest-name" class="form-control" placeholder="Nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="guest-message" class="form-control" rows="4"
+                                placeholder="Tulis ucapan dan doa..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Kirim Ucapan</button>
+                    </form>
+
+                    <div id="wishes-list" class="wishes-list">
+                        <!-- Wishes will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 Andi & Siti Wedding</p>
+                <p class="credit">Wedding Invitation Created by Growigo.id</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

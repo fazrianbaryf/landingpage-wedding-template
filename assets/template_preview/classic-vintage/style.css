@@ -1,0 +1,651 @@
+:root {
+    --cream: #F5EFE6;
+    --brown-light: #C8B59B;
+    --sepia: #B59B7C;
+    --text-dark: #4A4036;
+    --white: #FFFFFF;
+    --paper-texture: radial-gradient(#ded4c5 1px, transparent 1px);
+    /* Subtle paper noise */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Prevent horizontal scroll */
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--text-dark);
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 1rem 0;
+    color: var(--sepia);
+}
+
+.sub-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--brown-light);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--sepia);
+    font-family: 'Great Vibes', cursive;
+}
+
+/* Utilities */
+.d-flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--cream);
+    background-image: var(--paper-texture);
+    background-size: 30px 30px;
+    background-position: center;
+    z-index: 9999;
+    transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+    padding: 2rem;
+}
+
+.hero.slide-up {
+    transform: translateY(-100%);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.4);
+    z-index: -1;
+}
+
+.hero-countdown {
+    margin: 1.5rem 0;
+    color: var(--text-dark);
+    padding: 1rem 0;
+    border-top: 1px solid var(--sepia);
+    border-bottom: 1px solid var(--sepia);
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.hero-countdown .time-box {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    min-width: auto;
+    background-image: none;
+}
+
+.hero-countdown .time-box::before,
+.hero-countdown .time-box::after {
+    display: none;
+}
+
+.hero-countdown .time-val {
+    font-size: 2rem;
+    margin-bottom: 0;
+}
+
+.hero-countdown .time-label {
+    font-size: 0.6rem;
+    border-top: none;
+    padding-top: 0;
+    letter-spacing: 1px;
+}
+
+/* Buttons */
+.btn-classic {
+    background-color: transparent;
+    border: 2px solid var(--sepia);
+    color: var(--sepia);
+    padding: 0.8rem 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-classic:hover {
+    background-color: var(--sepia);
+    color: var(--cream);
+}
+
+/* Music Control */
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--sepia);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    z-index: 10000;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: rotate 3s linear infinite;
+}
+
+.music-control.paused {
+    animation-play-state: paused;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Main Content Wrapper */
+/* We set main content to be visible. Because HERO is fixed on top, this stays behind.*/
+#main-content {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 2rem;
+    /* Give some space if needed, or 0 */
+    opacity: 0;
+    transition: opacity 1s ease 0.5s;
+}
+
+#main-content.visible {
+    opacity: 1;
+}
+
+/* Sections */
+.section-padding {
+    padding: 3rem 1.5rem;
+}
+
+.bg-paper {
+    background-color: #FDFBF7;
+    background-image: var(--paper-texture);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.divider {
+    width: 150px;
+    margin: 1.5rem auto;
+    display: block;
+}
+
+/* Couple Cards */
+.couple-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.couple-card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 350px;
+}
+
+.couple-photo-frame {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 1.5rem auto;
+    border: 4px solid var(--brown-light);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.couple-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.couple-card:hover .couple-img {
+    transform: scale(1.1);
+    filter: sepia(30%);
+}
+
+.couple-name {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--sepia);
+}
+
+.and-symbol {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: var(--brown-light);
+}
+
+/* Countdown */
+/* Countdown */
+.timer-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    flex-direction: row !important;
+    /* Force row layout to fix stacking */
+}
+
+.time-box {
+    background: #FFFAF0;
+    /* Floral white */
+    padding: 0.8rem 0.6rem;
+    min-width: 70px;
+    border: 1px double var(--sepia);
+    /* Double border for vintage look */
+    border-radius: 4px;
+    /* More square-ish for vintage feel */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 3px 3px 10px rgba(181, 155, 124, 0.2);
+    position: relative;
+    /* Simulate paper texture */
+    background-image: repeating-linear-gradient(0deg,
+            transparent,
+            transparent 19px,
+            rgba(200, 181, 155, 0.1) 20px);
+}
+
+.time-box::before {
+    /* Corner detail */
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 10px;
+    height: 10px;
+    border-top: 1px solid var(--sepia);
+    border-left: 1px solid var(--sepia);
+}
+
+.time-box::after {
+    /* Corner detail */
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 10px;
+    height: 10px;
+    border-bottom: 1px solid var(--sepia);
+    border-right: 1px solid var(--sepia);
+}
+
+.time-box span {
+    font-size: 1.8rem;
+    font-weight: 400;
+    /* Lighter weight for elegance */
+    font-family: 'Playfair Display', serif;
+    color: var(--text-dark);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+.time-box small {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--sepia);
+    border-top: 1px solid var(--brown-light);
+    padding-top: 3px;
+    width: 80%;
+    margin: 0 auto;
+}
+
+/* Events */
+.event-cards {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.event-card {
+    background: var(--white);
+    padding: 2rem;
+    border: 1px solid var(--brown-light);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    transition: transform 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-family: 'Great Vibes', cursive;
+    color: var(--sepia);
+}
+
+/* Gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.gallery-item {
+    border: 5px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    position: relative;
+    border-radius: 4px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+    filter: sepia(20%);
+}
+
+/* Gift */
+.gift-card {
+    background: var(--white);
+    padding: 2rem;
+    border: 1px solid var(--brown-light);
+    display: inline-block;
+    border-radius: 10px;
+    min-width: 300px;
+    margin-top: 1.5rem;
+}
+
+.account-number {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: 'Playfair Display', serif;
+    margin: 1rem 0;
+    letter-spacing: 2px;
+}
+
+.btn-copy {
+    background: #eee;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 5px;
+    font-family: 'Lato', sans-serif;
+    transition: background 0.3s;
+}
+
+.btn-copy:hover {
+    background: #e0e0e0;
+}
+
+.copy-feedback {
+    display: block;
+    color: green;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.copy-feedback.active {
+    opacity: 1;
+}
+
+/* Wishes Form */
+.wishes-form-wrapper {
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    background: var(--cream);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--brown-light);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--brown-light);
+    border-radius: 5px;
+    font-family: 'Lato', sans-serif;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.wishes-list {
+    max-width: 600px;
+    margin: 0 auto;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.wish-item {
+    background: var(--white);
+    padding: 1rem;
+    border-bottom: 1px solid var(--brown-light);
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.wish-item::before {
+    content: '♥';
+    position: absolute;
+    left: 5px;
+    top: 1rem;
+    color: var(--sepia);
+}
+
+.wish-user {
+    font-weight: bold;
+    color: var(--sepia);
+}
+
+.wish-time {
+    font-size: 0.75rem;
+    color: #888;
+    float: right;
+}
+
+/* Animation Classes (Intersection Observer) */
+[data-aos] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+[data-aos].aos-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Added for Soft Pastel Structure Compatibility --- */
+
+/* Hero / Cover Alias */
+#hero-cover {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--cream);
+    background-image: var(--paper-texture);
+    background-size: cover;
+    background-position: center;
+    z-index: 9999;
+    transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#hero-cover.slide-up {
+    transform: translateY(-100%);
+}
+
+#main-content.hidden {
+    display: none !important;
+}
+
+#main-content.visible-content {
+    display: block;
+    opacity: 0;
+    animation: fadeInContent 1s ease forwards 0.5s;
+}
+
+@keyframes fadeInContent {
+    to {
+        opacity: 1;
+    }
+}
+
+/* AOS Alias */
+.aos-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.aos-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Music Control Visibility */
+#music-control.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Ensure music control has opacity 0 initially if script controls it */
+#music-control {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* Standard Countdown Styles */
+.time-val {
+    font-size: 1.8rem;
+    font-weight: 400;
+    font-family: 'Playfair Display', serif;
+    color: var(--text-dark);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+    display: block;
+}
+
+.time-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--sepia);
+    border-top: 1px solid var(--brown-light);
+    padding-top: 3px;
+    width: 80%;
+    margin: 0 auto;
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .couple-wrapper {
+        flex-direction: column;
+    }
+
+    .grid-col-2 {
+        grid-template-columns: 1fr;
+    }
+}

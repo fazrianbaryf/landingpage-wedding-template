@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Raditya & Ananya</title>
+    <meta name="description" content="Undangan Pernikahan Digital Luxury Black & Gold Raditya & Ananya">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="no-scroll" data-wedding-date="2026-12-20T08:00:00">
+
+    <!-- Cover / Hero Section -->
+    <!-- Cover / Hero Section -->
+    <section id="hero-cover" class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in-up">
+            <h3 class="subtitle">The Wedding of</h3>
+            <h1 class="title">Raditya & Ananya</h1>
+
+            <div class="ornament">
+                <img src="assets/images/ornament-gold-line.svg" alt="divider">
+            </div>
+
+            <p class="date">Minggu, 20 Desember 2026</p>
+
+            <!-- Opening Countdown (Dynamic JS) -->
+            <div id="countdown-cover" class="countdown-container">
+                <!-- Injected by Script -->
+            </div>
+
+            <button id="btn-open" class="btn-luxury">
+                Buka Undangan
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content (Hidden initially) -->
+    <main id="main-content" class="hidden">
+
+        <!-- Music Control -->
+        <button id="music-control" class="music-btn">
+            🎵
+        </button>
+        <audio id="bg-music" loop>
+            <source src="assets/audio/wedding-song.mp3" type="audio/mp3">
+        </audio>
+
+        <!-- Introduction -->
+        <section class="section intro-section">
+            <div class="container" data-aos>
+                <p class="verse">
+                    "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari
+                    jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu
+                    rasa kasih dan sayang."
+                </p>
+                <p class="verse-ref">(QS. Ar-Rum: 21)</p>
+
+                <div class="ornament-small">
+                    <!-- SVG embed directly for simple shape or img -->
+                    <svg width="100" height="20" viewBox="0 0 100 20">
+                        <path d="M0 10H100" stroke="#D4AF37" />
+                    </svg>
+                </div>
+
+                <div class="couple-info">
+                    <div class="groom">
+                        <div class="photo-frame">
+                            <!-- Placeholder with error fallback -->
+                            <img src="assets/images/groom.png" alt="Raditya">
+                        </div>
+                        <h3>Raditya Pratama</h3>
+                        <p>Putra dari Bpk. Hendra & Ibu Susi</p>
+                    </div>
+                    <div class="couple-divider">&</div>
+                    <div class="bride">
+                        <div class="photo-frame">
+                            <img src="assets/images/bride.png" alt="Ananya">
+                        </div>
+                        <h3>Ananya Putri</h3>
+                        <p>Putri dari Bpk. Wijaya & Ibu Rina</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details -->
+        <section class="section event-section">
+            <div class="container" data-aos>
+                <h2 class="section-title">Rangkaian Acara</h2>
+                <div class="events-grid">
+                    <!-- Akad Card -->
+                    <div class="event-card">
+                        <div class="card-border"></div>
+                        <h3>Akad Nikah</h3>
+                        <p class="event-date">Minggu, 20 Desember 2026</p>
+                        <p class="event-time">08:00 - 10:00 WIB</p>
+                        <p class="event-loc">Masjid Agung Al-Azhar</p>
+                        <div class="location-btn">
+                            <a href="#" class="btn-outline">Lihat Lokasi</a>
+                        </div>
+                    </div>
+
+                    <!-- Resepsi Card -->
+                    <div class="event-card">
+                        <div class="card-border"></div>
+                        <h3>Resepsi</h3>
+                        <p class="event-date">Minggu, 20 Desember 2026</p>
+                        <p class="event-time">11:00 - 14:00 WIB</p>
+                        <p class="event-loc">Grand Ballroom Hotel Mulia</p>
+                        <div class="location-btn">
+                            <a href="#" class="btn-outline">Lihat Lokasi</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Countdown Main -->
+                <div class="countdown-main">
+                    <h3>Menuju Hari Bahagia</h3>
+                    <div id="countdown-event" class="countdown-container">
+                        <!-- Items filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="section gallery-section">
+            <div class="container" data-aos>
+                <h2 class="section-title">Galeri Momen</h2>
+                <div class="gallery-item"><img src="assets/images/gallery-1.png" alt="Gallery 1"></div>
+                <div class="gallery-item"><img src="assets/images/gallery-2.png" alt="Gallery 2"></div>
+                <div class="gallery-item"><img src="assets/images/gallery-1.png" alt="Gallery 3"></div>
+                <div class="gallery-item"><img src="assets/images/gallery-2.png" alt="Gallery 4"></div>
+                <div class="gallery-item"><img src="assets/images/gallery-1.png" alt="Gallery 5"></div>
+                <div class="gallery-item"><img src="assets/images/gallery-2.png" alt="Gallery 6"></div>
+                <div class="gallery-item"><img src="assets/images/gallery-1.png" alt="Gallery 7"></div>
+                <div class="gallery-item"><img src="assets/images/gallery-2.png" alt="Gallery 8"></div>
+            </div>
+        </section>
+
+        <!-- Wedding Gift -->
+        <section class="section gift-section">
+            <div class="container" data-aos>
+                <h2 class="section-title">Wedding Gift</h2>
+                <p class="gift-desc">Doa restu Anda merupakan karunia yang sangat berarti bagi kami.</p>
+
+                <div class="gift-card">
+                    <div class="bank-logo">BANK BCA</div>
+                    <div class="account-number" id="scopy-text">1234567890</div>
+                    <div class="account-name">a.n Raditya Pratama</div>
+
+                    <button class="btn-copy" onclick="copyToClipboard('1234567890')">
+                        <img src="assets/icons/copy.svg" alt="Copy" style="width: 16px; margin-right: 8px;">
+                        Salin No. Rekening
+                    </button>
+                    <div id="copy-feedback" class="copy-feedback">Berhasil disalin!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishes / Guestbook -->
+        <section class="section wishes-section">
+            <div class="container" data-aos>
+                <h2 class="section-title">Ucapan & Doa</h2>
+
+                <form id="wishes-form" class="wishes-form">
+                    <div class="form-group">
+                        <input type="text" id="sender-name" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="sender-msg" rows="4" placeholder="Tuliskan ucapan dan doa..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-luxury">Kirim Ucapan</button>
+                </form>
+
+                <div id="wishes-list" class="wishes-list">
+                    <!-- Wishes items will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 Raditya & Ananya Wedding.</p>
+                <p class="credit">Wedding Invitation Created by Growigo.id</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

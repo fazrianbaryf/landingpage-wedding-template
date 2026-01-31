@@ -1,0 +1,712 @@
+:root {
+    --primary-color: #600000;
+    /* Deep Maroon */
+    --secondary-color: #D4AF37;
+    /* Gold */
+    --bg-color: #FCFBF4;
+    /* Cream */
+    --text-color: #333333;
+    --card-bg: #FFFFFF;
+    --font-display: 'Cinzel', serif;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+    --transition-speed: 0.5s;
+    --border-radius: 12px;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body.no-scroll {
+    overflow: hidden;
+    /* For opening state */
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--secondary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Utilities */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.block {
+    display: block;
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary,
+.btn-copy {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(96, 0, 0, 0.3);
+}
+
+.btn-primary:hover {
+    background: #4a0000;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    margin-top: 10px;
+}
+
+.btn-copy {
+    background: var(--secondary-color);
+    color: #fff;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    padding: 8px 20px;
+}
+
+/* Hero Section */
+.hero-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    transition: transform 1s ease-in-out, opacity 1s ease;
+}
+
+.hero-section.scrolled-out {
+    transform: translateY(-100vh);
+    pointer-events: none;
+}
+
+.hero-bg img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.6);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(96, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.8) 100%);
+    z-index: -1;
+}
+
+.hero-content {
+    z-index: 10;
+    padding: 2rem;
+    max-width: 600px;
+    width: 90%;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ornament-top,
+.ornament-bottom {
+    margin: 10px auto;
+    width: 100%;
+}
+
+.ornament-top img,
+.ornament-bottom img,
+.ornament-divider img {
+    height: auto;
+    width: 60%;
+    /* Consistent width for SVG */
+    max-width: 300px;
+    display: block;
+    margin: 0 auto;
+}
+
+.greeting {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.couple-name {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--secondary-color);
+    margin: 0.5rem 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.date {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.timer-display {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 2rem;
+    font-family: var(--font-heading);
+}
+
+.timer-block {
+    /* Assuming I add structure in JS */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timer-val {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.timer-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+/* Quote Section */
+.quote-section {
+    padding: 4rem 20px;
+    text-align: center;
+    background: #fff;
+    margin-top: 0;
+}
+
+/* Fix for main content flow after hero scroll */
+main {
+    padding-top: 80px;
+    /* Space if header needed, but here hero is cover */
+}
+
+.quote-text {
+    font-style: italic;
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 1rem auto;
+}
+
+.quote-source {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Couple Section */
+.couple-section {
+    padding: 4rem 20px;
+    text-align: center;
+}
+
+.couple-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+.couple-card {
+    flex: 1;
+    min-width: 250px;
+    max-width: 350px;
+}
+
+.couple-photo {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--secondary-color);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.couple-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.couple-divider {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: var(--secondary-color);
+}
+
+/* Event Section */
+.event-section {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 4rem 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/ornaments/batik-divider.svg');
+    /* Reuse for texture */
+    background-size: 300px;
+    opacity: 0.1;
+    /* Increased slightly for visibility */
+    pointer-events: none;
+}
+
+.event-section .section-title {
+    color: var(--secondary-color);
+}
+
+.event-cards {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.event-card {
+    background: var(--bg-color);
+    /* Cream background for readability */
+    color: var(--text-color);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+    transition: transform 0.3s;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--secondary-color);
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+}
+
+/* Gallery Section */
+.gallery-section {
+    padding: 4rem 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    border-radius: 10px;
+    overflow: hidden;
+    height: 250px;
+    position: relative;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Gift Section */
+.gift-section {
+    background: #f4f4f4;
+    padding: 4rem 20px;
+    text-align: center;
+}
+
+.gift-desc {
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+.gift-cards {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.bank-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    width: 300px;
+    border-top: 5px solid var(--primary-color);
+}
+
+.bank-logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.account-number {
+    font-family: monospace;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+/* Wishes Section */
+.wishes-section {
+    padding: 4rem 20px;
+}
+
+.wishes-form-container {
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    background: #fff;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: var(--font-body);
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+}
+
+.wishes-list {
+    max-width: 800px;
+    margin: 0 auto;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.wish-item {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.wish-name {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.wish-time {
+    font-size: 0.8rem;
+    color: #999;
+    float: right;
+}
+
+/* Footer */
+footer {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 3rem 20px;
+    text-align: center;
+}
+
+.couple-signature {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin: 1rem 0;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.fade-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Timer Grid in Main Details */
+.timer-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.time-box {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-radius: 8px;
+    min-width: 60px;
+    text-align: center;
+}
+
+.time-box span {
+    display: block;
+}
+
+.time-box span:first-child {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* --- Added for Soft Pastel Structure Compatibility --- */
+
+/* Hero / Cover Alias */
+#hero-cover {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    transition: transform 1s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+#hero-cover.slide-up {
+    transform: translateY(-100%);
+}
+
+#main-content.hidden {
+    display: none;
+}
+
+#main-content.visible-content {
+    display: block;
+    opacity: 0;
+    animation: fadeInContent 1s ease forwards 0.5s;
+}
+
+@keyframes fadeInContent {
+    to {
+        opacity: 1;
+    }
+}
+
+/* AOS Alias */
+.aos-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.aos-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Music Control Standard */
+#music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--secondary-color);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-size: 1.5rem;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+}
+
+#music-control.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+#music-control.spinning {
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Standard Countdown Styles */
+.time-val {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    display: block;
+    line-height: 1;
+}
+
+.time-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 5px;
+    color: #fff;
+    /* Hero is dark overlay usually */
+}
+
+/* Ensure label is visible in hero vs main */
+#main-content .time-label {
+    color: var(--text-color);
+}
+
+.couple-name {
+    font-size: 2.2rem;
+}
+
+.couple-divider {
+    display: none;
+}
+
+.couple-grid {
+    gap: 1rem;
+}
+
+.event-cards {
+    flex-direction: column;
+    align-items: center;
+}
+}

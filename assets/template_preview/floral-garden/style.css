@@ -1,0 +1,643 @@
+:root {
+    --primary-color: #7E9F7A;
+    /* Sage Green */
+    --primary-dark: #5C7A58;
+    --accent-color: #F8E8E8;
+    /* Soft Pink */
+    --accent-dark: #D4AF37;
+    /* Goldish */
+    --bg-color: #FFFEFA;
+    /* Cream */
+    --text-color: #5A5A5A;
+    --font-script: 'Great Vibes', cursive;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Nunito', sans-serif;
+    --container-width: 800px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Prevent horizontal scroll */
+}
+
+/* Typography map */
+h1,
+h2,
+h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--primary-dark);
+}
+
+.title,
+.couple-name {
+    font-family: var(--font-script);
+    font-size: 3.5rem;
+    color: var(--primary-dark);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-color);
+}
+
+/* Utilities */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden {
+    display: none !important;
+    /* Helper to hide elements */
+}
+
+/* Opening Screen */
+.opening-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle, #fff 0%, #f4f4f4 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+}
+
+.opening-content {
+    padding: 2rem;
+    animation: fadeIn 1.5s ease-out;
+    position: relative;
+}
+
+.opening-floral img {
+    width: 200px;
+    max-width: 80%;
+    margin: 20px auto;
+    display: block;
+    animation: pulse 3s infinite ease-in-out;
+    mix-blend-mode: multiply;
+    /* Blends white background into transparency */
+}
+
+.to-guest {
+    margin: 20px 0;
+    font-size: 1rem;
+    color: #888;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    box-shadow: 0 4px 15px rgba(126, 159, 122, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-top: 10px;
+    transition: all 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Music Control */
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border: 1px solid var(--accent-dark);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    color: var(--primary-dark);
+    animation: spin 4s linear infinite;
+    opacity: 0;
+    /* Hidden initially until main is shown */
+    transition: opacity 0.5s;
+}
+
+.music-control.paused {
+    animation-play-state: paused;
+}
+
+.music-control.show {
+    opacity: 1;
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 4rem 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-image-frame {
+    margin: 2rem auto;
+    display: block;
+    width: 250px;
+    height: 350px;
+    /* Portrait ratio */
+    border-radius: 150px 150px 0 0;
+    /* Arch shape */
+    overflow: hidden;
+    position: relative;
+    border: 2px solid var(--accent-dark);
+    padding: 5px;
+}
+
+.hero-image-frame img.couple-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 145px 145px 0 0;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-image-frame .floral-frame-overlay {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 180px;
+    height: auto;
+    z-index: 2;
+    transform: rotate(-15deg);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    mix-blend-mode: multiply;
+}
+
+.hero-section .greeting {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+.wedding-date {
+    font-size: 1.2rem;
+    margin-top: 5rem;
+    margin-bottom: 1rem;
+    letter-spacing: 3px;
+    border-top: 1px solid var(--primary-color);
+    border-bottom: 1px solid var(--primary-color);
+    display: inline-block;
+    padding: 5px 20px;
+}
+
+.quote {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #777;
+    max-width: 600px;
+    margin: 2rem auto 0;
+}
+
+.floral-bg-top,
+.floral-bg-bottom {
+    position: absolute;
+    width: 100%;
+    height: 200px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floral-bg-top {
+    top: 0;
+    /* Use CSS generated content or background image if asset unavailable, but we have assets */
+    background-image: url('assets/images/floral-corner-decoration.png');
+    /* Reusing the corner asset for now */
+    background-position: top left;
+    opacity: 0.8;
+}
+
+.floral-bg-bottom {
+    bottom: 0;
+    background-image: url('assets/images/floral-corner-decoration.png');
+    background-position: bottom right;
+    transform: rotate(180deg);
+    opacity: 0.8;
+}
+
+/* Countdown */
+.countdown-section {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 3rem 0;
+    margin: 2rem 0;
+}
+
+.countdown-section .section-title {
+    color: white;
+    margin-bottom: 2rem;
+}
+
+.timer-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.timer-item {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 1rem;
+    border-radius: 10px;
+    min-width: 80px;
+    backdrop-filter: blur(5px);
+}
+
+.timer-item span:first-child {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: var(--font-serif);
+}
+
+.timer-item .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Event Section */
+.event-section {
+    padding: 4rem 0;
+}
+
+.profile-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+}
+
+.profile h3 {
+    font-family: var(--font-script);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.ampersand {
+    font-family: var(--font-script);
+    font-size: 3rem;
+    color: var(--primary-color);
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* Responsive Grid */
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.event-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--accent-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--primary-color);
+}
+
+.event-icon {
+    font-size: 2rem;
+    margin: 1rem 0;
+}
+
+.floral-divider {
+    width: 100px;
+    margin: 0 auto 2rem;
+    display: block;
+}
+
+/* Gallery */
+.gallery-section {
+    padding: 4rem 0;
+    background-color: var(--bg-color);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.gallery-item {
+    border-radius: 10px;
+    overflow: hidden;
+    height: 250px;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Gift Section */
+.gift-section {
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.gift-text {
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    font-size: 0.95rem;
+}
+
+.bank-card {
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    display: inline-block;
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    min-width: 300px;
+}
+
+.bank-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--primary-dark);
+}
+
+.account-number {
+    font-size: 1.4rem;
+    font-family: monospace;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.btn-copy {
+    background: none;
+    border: 1px solid #aaa;
+    padding: 5px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1rem auto 0;
+    transition: background 0.3s;
+}
+
+.btn-copy:hover {
+    background: #eee;
+}
+
+.toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 2px;
+    padding: 16px;
+    position: fixed;
+    z-index: 10000;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    font-size: 17px;
+    border-radius: 50px;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.toast.show {
+    visibility: visible;
+    opacity: 0.9;
+}
+
+/* Wishes */
+.wishes-section {
+    padding: 4rem 0;
+    background-color: var(--accent-color);
+}
+
+.form-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    outline: none;
+    transition: border 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+}
+
+.wishes-list {
+    max-height: 400px;
+    overflow-y: auto;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.wish-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    text-align: left;
+    border-left: 3px solid var(--primary-color);
+}
+
+.wish-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--primary-dark);
+}
+
+.wish-date {
+    font-size: 0.8rem;
+    font-weight: normal;
+    color: #999;
+}
+
+/* Footer */
+footer {
+    padding: 2rem;
+    background-color: var(--primary-dark);
+    color: white;
+    font-size: 0.9rem;
+}
+
+.credit {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-top: 0.5rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .profile-cards {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .countdown-section {
+        padding: 2rem 10px;
+    }
+
+    .timer-item {
+        min-width: 60px;
+        padding: 0.5rem;
+    }
+
+    .timer-item span:first-child {
+        font-size: 1.5rem;
+    }
+}

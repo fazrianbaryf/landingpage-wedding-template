@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Wedding of Romeo & Juliet</title>
+    <meta name="description" content="Kabar Bahagia Pernikahan Romeo & Juliet">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-wedding-date="2026-02-14T08:00:00">
+
+    <!-- Audio Player -->
+    <audio id="bg-music" loop>
+        <!-- Placeholder for audio file -->
+        <source src="assets/audio/wedding-song.mp3" type="audio/mp3">
+    </audio>
+    <button id="music-control" class="music-control hidden" aria-label="Play/Pause Music">
+        <span>🎵</span>
+    </button>
+
+    <!-- Hero Section (Opening) -->
+    <section id="hero-cover" class="hero d-flex-center">
+        <div class="hero-overlay"></div>
+        <div class="hero-content text-center fade-in-up">
+            <h2 class="sub-title">The Wedding of</h2>
+            <h1 class="main-title">Romeo & Juliet</h1>
+            <p class="date">Sabtu, 14 Februari 2026</p>
+
+            <div class="hero-countdown" id="countdown-cover">
+                <!-- Countdown injected via JS -->
+            </div>
+
+            <p class="invite-text">Dengan Segala Hormat Kami Mengundang Bapak/Ibu/Saudara/i</p>
+
+            <button id="btn-open" class="btn-classic">Buka Undangan</button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="main-content" class="hidden">
+
+        <!-- Header / Couple Section -->
+        <section id="couple" class="section-padding text-center">
+            <div class="container">
+                <p class="greeting" data-aos>Maha Suci Allah Yang Telah Menciptakan Makhluk-Nya Berpasang-Pasangan</p>
+                <!-- Improved Divider -->
+                <img src="assets/ornaments/vintage-divider-complex.svg" alt="divider" class="divider" data-aos>
+
+                <div class="couple-wrapper" data-aos>
+                    <div class="couple-card">
+                        <div class="couple-photo-frame">
+                            <img src="assets/images/groom.png" alt="Groom" class="couple-img">
+                            <div class="frame-overlay"></div>
+                        </div>
+                        <h3 class="couple-name">Romeo Montague</h3>
+                        <p class="parent-name">Putra dari Bapak Lord Montague & Ibu Lady Montague</p>
+                    </div>
+
+                    <div class="and-symbol">&</div>
+
+                    <div class="couple-card">
+                        <div class="couple-photo-frame">
+                            <!-- Using placeholder as image generation failed -->
+                            <img src="assets/images/bride.png" alt="Bride" class="couple-img">
+                            <div class="frame-overlay"></div>
+                        </div>
+                        <h3 class="couple-name">Juliet Capulet</h3>
+                        <p class="parent-name">Putri dari Bapak Lord Capulet & Ibu Lady Capulet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Countdown Section -->
+        <section id="countdown-section" class="section-padding bg-paper">
+            <div class="container text-center">
+                <h2 class="section-title" data-aos>Menuju Hari Bahagia</h2>
+                <!-- Removed d-flex-center to fix stacking -->
+                <div id="timer" class="timer-wrapper countdown-other" data-aos>
+                    <!-- Injected by JS -->
+                </div>
+                <p id="timer-message" class="timer-msg"></p>
+            </div>
+        </section>
+
+        <!-- Event Details -->
+        <section id="events" class="section-padding text-center">
+            <div class="container">
+                <img src="assets/ornaments/vintage-divider-complex.svg" alt="divider" class="divider" data-aos>
+                <h2 class="section-title" data-aos>Rangkaian Acara</h2>
+
+                <div class="event-cards">
+                    <div class="event-card" data-aos>
+                        <h3 class="event-title">Akad Nikah</h3>
+                        <p class="event-date">Sabtu, 14 Februari 2026</p>
+                        <p class="event-time">08:00 WIB - Selesai</p>
+                        <p class="event-place">Masjid Besar Verona</p>
+                        <p class="event-address">Jalan Cinta Sejati No. 1, Verona</p>
+                        <a href="https://maps.google.com" target="_blank" class="btn-classic"
+                            style="font-size:0.8rem; padding:0.5rem 1rem; margin-top:1rem;">Lihat Lokasi</a>
+                    </div>
+
+                    <div class="event-card" data-aos>
+                        <h3 class="event-title">Resepsi</h3>
+                        <p class="event-date">Sabtu, 14 Februari 2026</p>
+                        <p class="event-time">11:00 WIB - 14:00 WIB</p>
+                        <p class="event-place">Verona Hall</p>
+                        <p class="event-address">Jalan Harapan Indah No. 10, Verona</p>
+                        <a href="https://maps.google.com" target="_blank" class="btn-classic"
+                            style="font-size:0.8rem; padding:0.5rem 1rem; margin-top:1rem;">Lihat Lokasi</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section id="gallery" class="section-padding bg-paper">
+            <div class="container text-center">
+                <h2 class="section-title" data-aos>Momen Bahagia</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item" data-aos>
+                        <img src="assets/images/gallery-1.png" alt="Gallery 1">
+                    </div>
+                    <div class="gallery-item" data-aos>
+                        <img src="assets/images/gallery-2.png" alt="Gallery 2">
+                    </div>
+                    <div class="gallery-item" data-aos>
+                        <img src="assets/images/gallery-1.png" alt="Gallery 3">
+                    </div>
+                    <div class="gallery-item" data-aos>
+                        <img src="assets/images/gallery-2.png" alt="Gallery 4">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gift -->
+        <section id="gift" class="section-padding text-center">
+            <div class="container">
+                <h2 class="section-title" data-aos>Wedding Gift</h2>
+                <p class="gift-text" data-aos>Doa restu Anda merupakan karunia yang sangat berarti bagi kami.</p>
+
+                <div class="gift-card" data-aos>
+                    <h3 class="bank-name">Bank BCA</h3>
+                    <p class="account-number" id="acc-num-1">1234567890</p>
+                    <p class="acc-name">a.n Romeo Montague</p>
+                    <button class="btn-copy" onclick="copyToClipboard('acc-num-1', this)">
+                        <img src="assets/icons/copy.svg" alt="Copy"> Salin No. Rekening
+                    </button>
+                    <span class="copy-feedback">Tersalin!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishes -->
+        <section id="wishes" class="section-padding bg-paper">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos>Ucapan & Doa</h2>
+                <div class="wishes-form-wrapper" data-aos>
+                    <form id="wishes-form">
+                        <div class="form-group">
+                            <input type="text" id="sender-name" placeholder="Nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="sender-message" placeholder="Berikan ucapan & doa..." rows="4"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn-classic full-width">Kirim Ucapan</button>
+                    </form>
+                </div>
+
+                <div id="wishes-list" class="wishes-list">
+                    <!-- Wishes appended here -->
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center section-padding">
+            <p>&copy; 2026 Romeo & Juliet. All Rights Reserved.</p>
+            <p class="credit">Wedding Invitation Created by Growigo.id</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+<svg width="100%" height="auto" viewBox="0 0 600 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <style>
+      .cls-1 { fill: none; stroke: #C8B59B; stroke-miterlimit: 10; stroke-width: 1.5px; }
+      .cls-2 { fill: #B59B7C; }
+    </style>
+  </defs>
+  <path class="cls-1" d="M300,55.5c-40,0-60-20-80-25s-50-5-80-5H0v-2h140c25,0,50,0,70,5s50,25,90,25,90-25,90-25,45-5,70-5h140v2H460c-30,0-60,0-80,5S340,55.5,300,55.5Z"/>
+  <path class="cls-1" d="M300,4.5c40,0,60,20,80,25s50,5,80,5H600v2H460c-25,0-50,0-70-5s-50-25-90-25-90,25-90,25-45,5-70,5H0v-2H140c30,0,60,0,80-5S260,4.5,300,4.5Z"/>
+  <circle class="cls-2" cx="300" cy="30" r="4"/>
+  <circle class="cls-2" cx="280" cy="30" r="2.5"/>
+  <circle class="cls-2" cx="320" cy="30" r="2.5"/>
+  <rect class="cls-2" x="298" y="28" width="4" height="4" transform="rotate(45 300 30)"/>
+</svg>

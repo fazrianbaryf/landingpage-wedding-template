@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Rizky & Sarah - Modern Editorial</title>
+    <meta name="description" content="Udangan Pernikahan Rizky & Sarah. Saturday, 20 October 2026.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="no-scroll">
+
+    <!-- Background Music -->
+    <div class="audio-controller" id="audioController">
+        <button id="playPauseBtn" aria-label="Play Music">
+            <svg id="icon-play" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 3L19 12L5 21V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            <svg id="icon-pause" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 4H10V20H6V4ZM14 4H18V20H14V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <audio id="bgMusic" loop>
+            <source src="assets/audio/wedding-song.mp3" type="audio/mp3">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <!-- Opening / Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-bg">
+            <img src="assets/images/hero-editorial.jpg" alt="Rizky & Sarah" class="hero-img">
+            <div class="overlay"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="wedding-date-top">
+                <span>EST 2026</span>
+                <span class="divider-line"></span>
+                <span>JAKARTA</span>
+            </div>
+
+            <h1 class="titles">
+                <span class="groom">Rizky</span>
+                <span class="amp">&</span>
+                <span class="bride">Sarah</span>
+            </h1>
+
+            <div class="hero-footer">
+                <p class="date-display">20 . 10 . 2026</p>
+                <div class="countdown-hero" id="countdownHero">
+                    <div class="time-box">
+                        <span id="d-hero">00</span>
+                    </div>
+                    <span>:</span>
+                    <div class="time-box">
+                        <span id="h-hero">00</span>
+                    </div>
+                    <span>:</span>
+                    <div class="time-box">
+                        <span id="m-hero">00</span>
+                    </div>
+                    <span>:</span>
+                    <div class="time-box">
+                        <span id="s-hero">00</span>
+                    </div>
+                </div>
+
+                <button id="openInvitationBtn" class="btn-editorial">
+                    Buka Undangan
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="hidden-content">
+
+        <!-- Intro Quote -->
+        <section class="section quote-section fade-in">
+            <div class="container">
+                <p class="quote-text">
+                    "Two souls, one heart, forever intertwined in a bond of love and eternity."
+                </p>
+                <div class="divider-editorial">
+                    <img src="assets/ornaments/editorial-divider.svg" alt="divider">
+                </div>
+            </div>
+        </section>
+
+        <!-- Couple Details -->
+
+        <section class="section couple-section" id="couple">
+            <div class="container">
+                <div class="couple-grid">
+                    <!-- Groom -->
+                    <div class="couple-card groom-card fade-in-left">
+                        <div class="img-wrapper">
+                            <img src="assets/images/couple-editorial-1.jpg" alt="The Groom">
+                        </div>
+                        <div class="couple-info">
+                            <h3>Rizky Pratama</h3>
+                            <p class="parents">Putra dari Bpk. Irwan & Ibu Lina</p>
+                            <div class="ig-handle">@rizkypratama</div>
+                        </div>
+                    </div>
+
+                    <!-- Center Decoration -->
+                    <div class="center-decoration fade-in">
+                        <span class="vertical-text">The Wedding</span>
+                    </div>
+
+                    <!-- Bride -->
+                    <div class="couple-card bride-card fade-in-right">
+                        <div class="img-wrapper">
+                            <img src="assets/images/couple-editorial-2.jpg" alt="The Bride">
+                        </div>
+                        <div class="couple-info">
+                            <h3>Sarah Wijaya</h3>
+                            <p class="parents">Putri dari Bpk. Budi & Ibu Siti</p>
+                            <div class="ig-handle">@sarahwijaya</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wedding Event -->
+        <section class="section event-section" id="event">
+            <div class="container">
+                <h2 class="section-title fade-in">The Events</h2>
+
+                <div class="event-grid">
+                    <!-- Akad -->
+                    <div class="event-card fade-in-up">
+                        <div class="event-header">
+                            <span class="event-label">01</span>
+                            <h3>Akad Nikah</h3>
+                        </div>
+                        <div class="event-body">
+                            <p class="event-time">08:00 WIB - 10:00 WIB</p>
+                            <p class="event-date">Sabtu, 20 Oktober 2026</p>
+                            <div class="location">
+                                <strong>Masjid Istiqlal</strong>
+                                <p>Jl. Taman Wijaya Kusuma, Jakarta Pusat</p>
+                            </div>
+                            <a href="#" class="btn-outline-sm">Google Maps</a>
+                        </div>
+                    </div>
+
+                    <!-- Resepsi -->
+                    <div class="event-card fade-in-up delay-100">
+                        <div class="event-header">
+                            <span class="event-label">02</span>
+                            <h3>Resepsi</h3>
+                        </div>
+                        <div class="event-body">
+                            <p class="event-time">11:00 WIB - 14:00 WIB</p>
+                            <p class="event-date">Sabtu, 20 Oktober 2026</p>
+                            <div class="location">
+                                <strong>Hotel Mulia Senayan</strong>
+                                <p>Jl. Asia Afrika, Senayan, Jakarta Selatan</p>
+                            </div>
+                            <a href="#" class="btn-outline-sm">Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Countdown -->
+                <div class="countdown-section fade-in">
+                    <p class="countdown-title">Menuju Hari Bahagia</p>
+                    <div class="countdown-editorial" id="countdownMain">
+                        <div class="cd-item"><span id="d-main">00</span><small>Days</small></div>
+                        <div class="cd-divider"></div>
+                        <div class="cd-item"><span id="h-main">00</span><small>Hours</small></div>
+                        <div class="cd-divider"></div>
+                        <div class="cd-item"><span id="m-main">00</span><small>Minutes</small></div>
+                        <div class="cd-divider"></div>
+                        <div class="cd-item"><span id="s-main">00</span><small>Seconds</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="section gallery-section" id="gallery">
+            <div class="container-fluid">
+                <div class="gallery-grid">
+                    <div class="gallery-item large fade-in">
+                        <img src="assets/images/gallery-1.jpg" alt="Gallery 1">
+                    </div>
+                    <div class="gallery-item fade-in">
+                        <img src="assets/images/gallery-2.jpg" alt="Gallery 2">
+                    </div>
+                    <div class="gallery-item fade-in">
+                        <img src="assets/images/gallery-3.jpg" alt="Gallery 3">
+                    </div>
+                    <div class="gallery-item wide fade-in">
+                        <img src="assets/images/gallery-4.jpg" alt="Gallery 4">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wedding Gift -->
+        <section class="section gift-section" id="gift">
+            <div class="container">
+                <h2 class="section-title fade-in">Wedding Gift</h2>
+                <p class="section-subtitle fade-in">Kehadiran dan doa restu Anda adalah kado terindah bagi kami.</p>
+
+                <div class="gift-card fade-in-up">
+                    <div class="bank-logo">BCA</div>
+                    <div class="account-number" id="accNumber">123 456 7890</div>
+                    <div class="account-name">a.n Rizky Pratama</div>
+                    <button class="btn-copy" id="copyBtn">
+                        <img src="assets/icons/copy.svg" alt="Copy" class="icon-copy">
+                        <span>Salin Nomor Rekening</span>
+                    </button>
+                    <div id="copyFeedback" class="copy-feedback hidden">Berhasil disalin!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP & Wishes -->
+        <section class="section rsvp-section" id="rsvp">
+            <div class="container">
+                <h2 class="section-title fade-in">Ucapan & Doa</h2>
+
+                <form id="wishesForm" class="editorial-form fade-in">
+                    <div class="form-group">
+                        <label for="guestName">Nama Anda</label>
+                        <input type="text" id="guestName" placeholder="Tulis nama anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guestMessage">Ucapan & Doa</label>
+                        <textarea id="guestMessage" rows="4" placeholder="Tulis ucapan selamat..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendance">Konfirmasi Kehadiran</label>
+                        <select id="attendance">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                            <option value="Ragu-ragu">Ragu-ragu</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-editorial full-width">Kirim Ucapan</button>
+                </form>
+
+                <div class="wishes-list" id="wishesList">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <p class="couple-footer">Rizky & Sarah</p>
+                <p class="credit">Wedding Invitation Created by Growigo.id</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

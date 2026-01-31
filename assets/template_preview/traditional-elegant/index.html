@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Rizky & Alya</title>
+    <meta name="description"
+        content="Undangan Pernikahan Digital Rizky & Alya. Tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di acara kami.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="no-scroll" data-wedding-date="2026-02-28T08:00:00">
+
+    <!-- Audio Background -->
+    <button id="music-control" class="music-btn">
+        🎵
+    </button>
+    <audio id="bg-music" loop>
+        <source src="assets/audio/wedding-song.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Hero Section / Opening -->
+    <header id="hero-cover" class="hero-section">
+        <div class="hero-bg">
+            <img src="assets/images/hero-adat.jpg" alt="Background Motif Songket">
+            <div class="overlay"></div>
+        </div>
+        <div class="hero-content fade-in-up">
+            <div class="ornament-top">
+                <img src="assets/ornaments/batik-divider.svg" alt="Ornamen Adat">
+            </div>
+            <p class="greeting">The Wedding of</p>
+            <h1 class="couple-name">Rizky & Alya</h1>
+            <p class="date">Sabtu, 28 Februari 2026</p>
+
+            <div class="countdown-hero">
+                <div id="countdown-cover" class="timer-display">
+                    <!-- JS Injected -->
+                </div>
+            </div>
+
+            <button id="btn-open" class="btn-primary">Buka Undangan</button>
+
+            <div class="ornament-bottom">
+                <img src="assets/ornaments/batik-divider.svg" alt="Ornamen Adat">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content (Hidden initially) -->
+    <main id="main-content" class="hidden">
+
+        <!-- Opening Quote / Religious text -->
+        <section class="quote-section container">
+            <div class="ornament-divider">
+                <img src="assets/ornaments/batik-divider.svg" alt="Divider">
+            </div>
+            <p class="quote-text">
+                "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu
+                sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih
+                dan sayang."
+            </p>
+            <p class="quote-source">(QS. Ar-Rum: 21)</p>
+        </section>
+
+        <!-- Couple Section -->
+        <section id="couple" class="couple-section container">
+            <h2 class="section-title">Mempelai</h2>
+            <div class="couple-grid">
+                <div class="couple-card fade-on-scroll">
+                    <div class="couple-photo frame-adat">
+                        <img src="assets/images/couple-adat-1.jpg" alt="Rizky">
+                    </div>
+                    <h3>Rizky Pratama, S.Kom</h3>
+                    <p class="parents">Putra dari Bpk. Handoko & Ibu Sri Wahyuni</p>
+                </div>
+                <div class="couple-divider">&</div>
+                <div class="couple-card fade-on-scroll">
+                    <div class="couple-photo frame-adat">
+                        <img src="assets/images/couple-adat-2.jpg" alt="Alya">
+                    </div>
+                    <h3>Alya Kamila, S.Ds</h3>
+                    <p class="parents">Putri dari Bpk. Ridwan & Ibu Ratna Sari</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details -->
+        <section id="event" class="event-section">
+            <div class="bg-pattern"></div>
+            <div class="container relative">
+                <h2 class="section-title">Informasi Acara</h2>
+                <div class="event-cards">
+                    <div class="event-card fade-on-scroll">
+                        <div class="card-ornament"></div>
+                        <h3>Akad Nikah</h3>
+                        <p class="event-date">Sabtu, 28 Februari 2026</p>
+                        <p class="event-time">08.00 WIB - 10.00 WIB</p>
+                        <p class="event-location">Masjid Agung Al-Azhar</p>
+                        <p class="address">Jl. Sisingamangaraja No.8, Kebayoran Baru, Jakarta Selatan</p>
+                        <a href="https://goo.gl/maps/example" target="_blank" class="btn-secondary">Lihat Lokasi</a>
+                    </div>
+
+                    <div class="event-card fade-on-scroll">
+                        <div class="card-ornament"></div>
+                        <h3>Resepsi</h3>
+                        <p class="event-date">Sabtu, 28 Februari 2026</p>
+                        <p class="event-time">11.00 WIB - 13.00 WIB</p>
+                        <p class="event-location">Ballroom Hotel Mulia</p>
+                        <p class="address">Jl. Asia Afrika, Senayan, Jakarta Pusat</p>
+                        <a href="https://goo.gl/maps/example" target="_blank" class="btn-secondary">Lihat Lokasi</a>
+                    </div>
+                </div>
+
+                <!-- Countdown Main -->
+                <div class="countdown-section fade-on-scroll">
+                    <h3>Menuju Hari Bahagia</h3>
+                    <div id="main-countdown" class="timer-grid">
+                        <div class="time-box">
+                            <span id="days">00</span>
+                            <span class="label">Hari</span>
+                        </div>
+                        <div class="time-box">
+                            <span id="hours">00</span>
+                            <span class="label">Jam</span>
+                        </div>
+                        <div class="time-box">
+                            <span id="minutes">00</span>
+                            <span class="label">Menit</span>
+                        </div>
+                        <div class="time-box">
+                            <span id="seconds">00</span>
+                            <span class="label">Detik</span>
+                        </div>
+                    </div>
+                    <p id="timer-message" class="hidden">Hari Pernikahan Telah Tiba</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section id="gallery" class="gallery-section container">
+            <h2 class="section-title">Galeri Momen</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-on-scroll"><img src="assets/images/gallery-1.jpg" alt="Gallery 1"></div>
+                <div class="gallery-item fade-on-scroll"><img src="assets/images/gallery-2.jpg" alt="Gallery 2"></div>
+                <div class="gallery-item fade-on-scroll"><img src="assets/images/gallery-3.jpg" alt="Gallery 3"></div>
+                <div class="gallery-item fade-on-scroll"><img src="assets/images/gallery-4.jpg" alt="Gallery 4"></div>
+                <!-- Extendable structure -->
+            </div>
+        </section>
+
+        <!-- Wedding Gift -->
+        <section id="gift" class="gift-section">
+            <div class="container">
+                <h2 class="section-title">Wedding Gift</h2>
+                <p class="gift-desc">Tanpa mengurangi rasa hormat, bagi Anda yang ingin memberikan tanda kasih untuk
+                    kami, dapat melalui:</p>
+
+                <div class="gift-cards">
+                    <div class="bank-card fade-on-scroll">
+                        <div class="bank-logo">BCA</div>
+                        <p class="account-number" id="acc-bca">1234567890</p>
+                        <p class="account-name">a.n Rizky Pratama</p>
+                        <button class="btn-copy" onclick="copyToClipboard('acc-bca', this)">
+                            Salin Nomor Rekening
+                        </button>
+                    </div>
+
+                    <div class="bank-card fade-on-scroll">
+                        <div class="bank-logo">Mandiri</div>
+                        <p class="account-number" id="acc-mandiri">0987654321</p>
+                        <p class="account-name">a.n Alya Kamila</p>
+                        <button class="btn-copy" onclick="copyToClipboard('acc-mandiri', this)">
+                            Salin Nomor Rekening
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishes / Guestbook -->
+        <section id="wishes" class="wishes-section container">
+            <div class="ornament-divider">
+                <img src="assets/ornaments/batik-divider.svg" alt="Divider">
+            </div>
+            <h2 class="section-title">Ucapan & Doa</h2>
+
+            <div class="wishes-form-container fade-on-scroll">
+                <form id="wishes-form">
+                    <div class="form-group">
+                        <input type="text" id="sender-name" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="sender-message" rows="4" placeholder="Tuliskan ucapan dan doa..."
+                            required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <!-- Select presence not explicitly requested but good for RSVP, omitting to stick to requested 'Ucapan form' -->
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Kirim Ucapan</button>
+                </form>
+            </div>
+
+            <div id="wishes-list" class="wishes-list">
+                <!-- Wishes will be loaded here via JS -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p class="thank-you">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
+                    berkenan hadir untuk memberikan doa restu kepada kami.</p>
+                <div class="couple-signature">Rizky & Alya</div>
+                <p class="copyright">&copy; 2026</p>
+                <p class="credit">Wedding Invitation Created by Growigo.id</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

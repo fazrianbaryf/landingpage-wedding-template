@@ -1,0 +1,22 @@
+<svg width="300" height="40" viewBox="0 0 300 40" xmlns="http://www.w3.org/2000/svg" fill="#D4AF37">
+  <!-- Center Flower -->
+  <path d="M150 20 L145 15 Q150 10 155 15 L150 20 Z" />
+  <path d="M150 20 L155 25 Q150 30 145 25 L150 20 Z" />
+  <path d="M150 20 L145 25 Q140 20 145 15 L150 20 Z" />
+  <path d="M150 20 L155 15 Q160 20 155 25 L150 20 Z" />
+  <circle cx="150" cy="20" r="3" />
+
+  <!-- Left Vine -->
+  <path d="M140 20 Q120 0 100 20 T60 20 T20 20" stroke="#D4AF37" fill="none" stroke-width="2"/>
+  <circle cx="100" cy="20" r="2" />
+  <circle cx="60" cy="20" r="2" />
+  <path d="M100 20 Q110 10 120 20" stroke="#D4AF37" fill="none" stroke-width="1"/>
+  <path d="M60 20 Q70 30 80 20" stroke="#D4AF37" fill="none" stroke-width="1"/>
+
+  <!-- Right Vine -->
+  <path d="M160 20 Q180 40 200 20 T240 20 T280 20" stroke="#D4AF37" fill="none" stroke-width="2"/>
+  <circle cx="200" cy="20" r="2" />
+  <circle cx="240" cy="20" r="2" />
+  <path d="M200 20 Q190 10 180 20" stroke="#D4AF37" fill="none" stroke-width="1"/>
+  <path d="M240 20 Q230 30 220 20" stroke="#D4AF37" fill="none" stroke-width="1"/>
+</svg>

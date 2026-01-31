@@ -1,0 +1,718 @@
+/* CSS Reset & Variables */
+:root {
+    --primary-bg: #050505;
+    --card-bg: #121212;
+    --gold: #D4AF37;
+    --gold-dim: #AA8C2C;
+    --text-light: #F5F5F5;
+    --text-muted: #B0B0B0;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+    --font-accent: 'Cinzel', serif;
+    --border-radius: 8px;
+    --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--primary-bg);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body.no-scroll {
+    overflow: hidden;
+    /* Lock scroll until opened */
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    color: var(--gold);
+    font-weight: 400;
+}
+
+.section-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background-color: var(--gold);
+}
+
+/* Layout Utilities */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.hidden {
+    display: none;
+}
+
+.section {
+    padding: 4rem 0;
+}
+
+/* Buttons */
+.btn-luxury {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 12px 32px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-luxury::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: var(--gold);
+    z-index: -1;
+    transition: var(--transition);
+}
+
+.btn-luxury:hover::before {
+    width: 100%;
+}
+
+.btn-luxury:hover {
+    color: #000;
+}
+
+.btn-outline {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.btn-outline:hover {
+    color: #fff;
+    border-color: #fff;
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 100vh;
+    /* Better for mobile */
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+    overflow: hidden;
+    padding: 2rem 0;
+    /* Add padding to prevent cut off on detailed mobile screens */
+}
+
+/* If image exists, it overlays nicely */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/images/hero-black-gold.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.4;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, #050505 100%);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 2rem;
+    max-width: 600px;
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.title {
+    font-family: var(--font-accent);
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    background: linear-gradient(45deg, #D4AF37, #FDD76C, #D4AF37);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 1px rgba(212, 175, 55, 0.3);
+    /* Fallback/Glow */
+}
+
+.ornament img {
+    height: 15px;
+    margin: 1rem 0;
+    opacity: 0.8;
+}
+
+.date {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+/* Countdown */
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
+}
+
+.time-box span {
+    font-family: var(--font-accent);
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+}
+
+.time-box small {
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    color: var(--text-muted);
+}
+
+/* Intro Section */
+.intro-section {
+    text-align: center;
+}
+
+.verse {
+    font-style: italic;
+    font-size: 1rem;
+    max-width: 700px;
+    margin: 0 auto 1rem;
+    color: var(--text-muted);
+}
+
+.verse-ref {
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 2rem;
+}
+
+.couple-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.photo-frame {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    padding: 5px;
+    margin: 0 auto 1rem;
+    overflow: hidden;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: grayscale(20%);
+    /* Classy look */
+}
+
+.couple-divider {
+    font-family: var(--font-accent);
+    font-size: 2.5rem;
+    color: var(--gold);
+}
+
+/* Event Section */
+.events-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.event-card {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    border: 1px solid #333;
+    transition: var(--transition);
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold-dim);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card-border {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid var(--gold);
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.event-time {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 1rem 0;
+}
+
+.countdown-main {
+    text-align: center;
+    margin-top: 4rem;
+    padding: 0 1rem;
+}
+
+.countdown-main h3 {
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+}
+
+/* Gallery Section */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Mobile 1 col */
+    gap: 1rem;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid #333;
+    aspect-ratio: 3/4;
+    /* Consistent Ratio */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Gift Section */
+.gift-card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    border: 1px solid var(--gold-dim);
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.gift-desc {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    color: var(--text-muted);
+    padding: 0 1rem;
+    line-height: 1.8;
+}
+
+.account-number {
+    font-size: 2rem;
+    font-family: var(--font-accent);
+    color: var(--text-light);
+    margin: 1rem 0;
+    letter-spacing: 2px;
+}
+
+.btn-copy {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+.btn-copy:hover {
+    background: var(--gold);
+    color: #000;
+}
+
+.copy-feedback {
+    margin-top: 10px;
+    color: #4CAF50;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.copy-feedback.show {
+    opacity: 1;
+}
+
+/* Wishes Section */
+.wishes-form {
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    background: var(--card-bg);
+    padding: 2rem;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    /* Centers the button */
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    background: #050505;
+    border: 1px solid #333;
+    padding: 12px;
+    color: var(--text-light);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.wishes-list {
+    display: grid;
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.wish-item {
+    background: #121212;
+    padding: 1.5rem;
+    border-left: 3px solid var(--gold);
+}
+
+.wish-name {
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+.wish-msg {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Music Control */
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.btn-music {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--gold);
+    color: var(--text-light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: rotate 4s linear infinite;
+    animation-play-state: paused;
+}
+
+.btn-music.playing {
+    animation-play-state: running;
+    background: var(--gold);
+    color: #000;
+}
+
+@keyframes rotate {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    margin-top: 2rem;
+    border-top: 1px solid #222;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Animations */
+[data-aos] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+[data-aos].visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Overrides */
+@media (max-width: 480px) {
+    .title {
+        font-size: 2.5rem;
+        /* Smaller for mobile */
+    }
+
+    .hero-content {
+        padding: 1rem;
+    }
+
+    .countdown-container {
+        gap: 0.8rem;
+    }
+
+    .time-box span {
+        font-size: 1.5rem;
+    }
+
+    .time-box {
+        min-width: 45px;
+    }
+
+    .subtitle {
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+    }
+
+    .wishes-form {
+        padding: 1.5rem 1rem;
+    }
+
+    .wishes-form .btn-luxury {
+        width: 100%;
+        /* Full width button on mobile */
+    }
+}
+
+/* Responsive */
+@media (min-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .couple-info {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .events-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .title {
+        font-size: 4.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* --- Added for Soft Pastel Structure Compatibility --- */
+
+/* Hero Slide Up Animation */
+.hero-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1000;
+    transition: transform 1s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.hero-section.slide-up {
+    transform: translateY(-100%);
+}
+
+/* Main Content Visibility */
+#main-content.hidden {
+    display: none;
+}
+
+#main-content.visible-content {
+    display: block;
+    opacity: 0;
+    animation: fadeInContent 1s ease forwards 0.5s;
+}
+
+@keyframes fadeInContent {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Countdown Standard Classes */
+.time-val {
+    font-family: var(--font-accent);
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+}
+
+.time-label {
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    color: var(--text-muted);
+    display: block;
+}
+
+/* Music Control Standard ID */
+#music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--gold);
+    color: var(--text-light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+}
+
+#music-control.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+#music-control.spinning {
+    animation: rotate 4s linear infinite;
+}
+
+/* AOS/Animation Standard */
+.aos-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.aos-visible {
+    opacity: 1;
+    transform: translateY(0);
+}

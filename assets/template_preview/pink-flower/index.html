@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Romeo & Juliet</title>
+    <meta name="description" content="Undangan Pernikahan Digital Romeo & Juliet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Opening / Cover -->
+    <section id="hero" class="hero-section">
+        <div class="hero-bg" style="background-image: url('assets/images/hero-bg.png');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="fade-up">
+            <h3 class="letter-spacing">THE WEDDING OF</h3>
+            <h1 class="couple-names">Romeo & Juliet</h1>
+            <p class="wedding-date">Sabtu, 28 Februari 2026</p>
+            <br>
+            <button id="open-invite" class="btn-primary">
+                <i class="fas fa-envelope-open-text"></i> Buka Undangan
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content (Hidden initially or below fold) -->
+    <main id="main-content" class="hidden-content">
+
+        <!-- Music Control -->
+        <div class="music-control">
+            <button id="toggle-music" class="btn-floating spin-slow">
+                <i class="fas fa-compact-disc"></i>
+            </button>
+        </div>
+        <audio id="bg-music" loop>
+            <source src="assets/audio/wedding-song.mp3" type="audio/mp3">
+            Browser Anda tidak mendukung elemen audio.
+        </audio>
+
+        <!-- Quote / Intro -->
+        <section class="section quote-section">
+            <div class="container">
+                <p class="verse" data-aos="fade-up">
+                    "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari
+                    jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu
+                    rasa kasih dan sayang."
+                </p>
+                <p class="verse-ref" data-aos="fade-up">(QS. Ar-Rum: 21)</p>
+            </div>
+        </section>
+
+        <!-- Couple Section -->
+        <section id="couple" class="section couple-section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Mempelai</h2>
+
+                <div class="couple-grid">
+                    <div class="couple-card" data-aos="fade-right">
+                        <div class="img-frame">
+                            <img src="assets/images/gallery-1.png" alt="Groom">
+                        </div>
+                        <h3>Romeo Putra</h3>
+                        <p>Putra dari Bpk. Adam & Ibu Hawa</p>
+                        <div class="socials">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="couple-ampersand" data-aos="zoom-in">&</div>
+
+                    <div class="couple-card" data-aos="fade-left">
+                        <div class="img-frame">
+                            <img src="assets/images/gallery-3.png" alt="Bride">
+                        </div>
+                        <h3>Juliet Putri</h3>
+                        <p>Putri dari Bpk. Romeo Sr. & Ibu Capulet</p>
+                        <div class="socials">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details -->
+        <section id="event" class="section event-section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Acara Pernikahan</h2>
+
+                <div class="event-grid">
+                    <!-- Akad Nikah Card -->
+                    <div class="event-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="event-item">
+                            <h3>Akad Nikah</h3>
+                            <p class="event-date"><i class="far fa-calendar-alt"></i> Sabtu, 28 Februari 2026</p>
+                            <p class="event-time"><i class="far fa-clock"></i> 08:00 WIB - Selesai</p>
+                            <p class="event-loc"><i class="fas fa-map-marker-alt"></i> Masjid Agung, Jakarta</p>
+                        </div>
+
+                        <div class="map-container">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.059286829776!2d106.99313507421394!3d-6.255919661249787!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698dd27e8a9309%3A0x676063e52252a5a0!2sMasjid%20Agung%20Al-Barkah%20Bekasi!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid"
+                                width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <a href="https://maps.app.goo.gl/dummyLink" target="_blank" class="btn-primary btn-sm">Google
+                            Maps</a>
+                    </div>
+
+                    <!-- Resepsi Card -->
+                    <div class="event-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="event-item">
+                            <h3>Resepsi</h3>
+                            <p class="event-date"><i class="far fa-calendar-alt"></i> Sabtu, 28 Februari 2026</p>
+                            <p class="event-time"><i class="far fa-clock"></i> 11:00 WIB - 14:00 WIB</p>
+                            <p class="event-loc"><i class="fas fa-map-marker-alt"></i> Grand Ballroom Hotel, Jakarta</p>
+                        </div>
+
+                        <div class="map-container">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.24097834468!2d106.75618459466552!3d-6.229746499999992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta!5e0!3m2!1sen!2sid!4v1647833075050!5m2!1sen!2sid"
+                                width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <a href="https://maps.app.goo.gl/dummyLink2" target="_blank" class="btn-primary btn-sm">Google
+                            Maps</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section id="gallery" class="section gallery-section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Galeri Foto</h2>
+                <div class="gallery-grid">
+                    <!-- Gallery Item 1 -->
+                    <div class="gallery-item" data-aos="zoom-in"><img src="assets/images/gallery-1.png" alt="Gallery 1">
+                    </div>
+                    <!-- Gallery Item 2 -->
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100"><img
+                            src="assets/images/gallery-2.png" alt="Gallery 2"></div>
+                    <!-- Gallery Item 3 -->
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200"><img
+                            src="assets/images/gallery-3.png" alt="Gallery 3"></div>
+                    <!-- Gallery Item 4 -->
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300"><img
+                            src="assets/images/hero-bg.png" alt="Gallery 4"></div>
+                    <!-- Gallery Item 5 (Added) -->
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400"><img
+                            src="assets/images/gallery-2.png" alt="Gallery 5"></div>
+                    <!-- Gallery Item 6 (Added) -->
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500"><img
+                            src="assets/images/gallery-1.png" alt="Gallery 6"></div>
+                    <!-- Gallery Item 7 (Added) -->
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="600"><img
+                            src="assets/images/gallery-3.png" alt="Gallery 7"></div>
+                    <!-- Gallery Item 8 (Added) -->
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="700"><img
+                            src="assets/images/hero-bg.png" alt="Gallery 8"></div>
+                    <!-- Note: For backend integration, loop through the database results and render these divs dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Wedding Gift -->
+        <section id="gift" class="section gift-section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Wedding Gift</h2>
+                <p class="text-center">Doa Restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi
+                    adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara cashless.</p>
+
+                <div class="bank-grid">
+                    <div class="bank-card" data-aos="flip-left">
+                        <i class="fas fa-university fa-2x"></i>
+                        <h3>BCA</h3>
+                        <p class="bank-number" id="bank-bca">1234567890</p>
+                        <p class="bank-name">a.n Romeo Putra</p>
+                        <button class="btn-copy" onclick="copyText('bank-bca')"><i class="far fa-copy"></i> Salin No.
+                            Rekening</button>
+                    </div>
+
+                    <div class="bank-card" data-aos="flip-right">
+                        <i class="fas fa-wallet fa-2x"></i>
+                        <h3>DANA</h3>
+                        <p class="bank-number" id="ewallet-dana">08123456789</p>
+                        <p class="bank-name">a.n Juliet Putri</p>
+                        <button class="btn-copy" onclick="copyText('ewallet-dana')"><i class="far fa-copy"></i> Salin
+                            Nomor</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishes / Comments -->
+        <section id="wishes" class="section wishes-section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Ucapan & Doa</h2>
+
+                <div class="wishes-container">
+                    <form id="wishes-form" class="wishes-form" data-aos="fade-up">
+                        <div class="form-group">
+                            <input type="text" id="sender-name" placeholder="Nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="sender-message" rows="4" placeholder="Tuliskan ucapan & doa..."
+                                required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <select id="attendance">
+                                <option value="Hadir">Hadir</option>
+                                <option value="Belum Pasti">Belum Pasti</option>
+                                <option value="Tidak Hadir">Tidak Hadir</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Kirim Ucapan</button>
+                    </form>
+
+                    <div id="wishes-list" class="wishes-list">
+                        <!-- Wishes will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p class="couple-footer">Romeo & Juliet</p>
+                <p class="credit">Wedding Invitation Created by Growigo.id</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <div id="toast-message" class="toast hidden">Teks berhasil disalin!</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
